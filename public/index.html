@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Quiz - AI Generator Quiz</title>
+  <meta name="description" content="Công cụ AI tự động tạo câu hỏi trắc nghiệm từ nội dung bài học.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a href="#home" class="logo" data-go="home"><span class="logo-mark" data-icon="sparkles"></span>AI Quiz</a>
+      <nav class="nav" id="nav">
+        <button class="nav-link" data-go="home"><span data-icon="home"></span><span class="nav-t">Trang chủ</span></button>
+        <button class="nav-link" data-go="create"><span data-icon="edit"></span><span class="nav-t">Tạo bài</span></button>
+        <button class="nav-link" data-go="history"><span data-icon="history"></span><span class="nav-t">Lịch sử</span></button>
+      </nav>
+      <div class="account-area">
+       <button class="btn btn-soft btn-sm" id="btnAuth" type="button">
+       Đăng nhập
+       </button>
+       <span id="userEmail" class="small muted" hidden></span>
+       <button class="btn btn-ghost btn-sm" id="btnLogout" type="button" hidden>
+        Đăng xuất
+       </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="modeBanner" class="banner" hidden></div>
+
+  <main class="wrap">
+    <!-- TRANG CHỦ -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <span class="pill">AI Generator Quiz</span>
+        <h1>Biến tài liệu học tập thành <span class="grad">bài kiểm tra thông minh</span></h1>
+        <p class="lead">Dán nội dung bài học hoặc tải lên tệp PDF/TXT. AI phân tích kiến thức trọng tâm, tạo câu hỏi trắc nghiệm kèm đáp án và giải thích chi tiết để bạn ôn tập hiệu quả.</p>
+        <button class="btn btn-primary btn-lg" data-go="create"><span data-icon="zap"></span>Tạo bài kiểm tra ngay</button>
+      </div>
+      <div class="features">
+        <article class="card feat"><span class="feat-ic" data-icon="sparkles"></span><h3>Tạo câu hỏi tự động</h3><p>Mỗi câu có 4 phương án, đáp án đúng, giải thích và chủ đề kiến thức.</p></article>
+        <article class="card feat"><span class="feat-ic" data-icon="target"></span><h3>Tùy chỉnh linh hoạt</h3><p>Chọn số câu, độ khó, dạng câu hỏi (một hoặc nhiều đáp án) và phạm vi kiến thức.</p></article>
+        <article class="card feat"><span class="feat-ic" data-icon="clock"></span><h3>Làm bài ngay trên web</h3><p>Có thanh tiến độ, đánh dấu câu cần xem lại, đồng hồ đếm giờ và chế độ học tập.</p></article>
+        <article class="card feat"><span class="feat-ic" data-icon="list"></span><h3>Kết quả &amp; gợi ý ôn tập</h3><p>Xem điểm, đáp án đúng, giải thích và các chủ đề bạn cần ôn thêm.</p></article>
+      </div>
+    </section>
+
+    <!-- TẠO BÀI -->
+    <section id="view-create" class="view" hidden>
+      <h2 class="page-title">Tạo bài kiểm tra</h2>
+      <div class="create-grid">
+        <div class="card">
+          <div class="card-head">
+            <h3><span data-icon="book"></span>1. Nội dung bài học</h3>
+            <div class="row gap-s">
+              <button class="btn btn-ghost btn-sm" id="btnSample" type="button">Dùng văn bản mẫu</button>
+              <button class="btn btn-ghost btn-sm" id="btnClear" type="button"><span data-icon="trash"></span>Xóa</button>
+            </div>
+          </div>
+          <textarea id="lesson" rows="12" placeholder="Dán nội dung bài học vào đây (tối thiểu 200 ký tự)..." aria-label="Nội dung bài học"></textarea>
+          <div class="row between muted small">
+            <span id="charCount">0 ký tự</span>
+            <span>Tối đa 60.000 ký tự</span>
+          </div>
+          <div class="upload">
+            <label class="btn btn-soft" for="fileInput"><span data-icon="upload"></span>Tải lên PDF / TXT</label>
+            <input type="file" id="fileInput" accept=".pdf,.txt,application/pdf,text/plain" hidden>
+            <span id="fileChip" class="chip" hidden><span data-icon="file"></span><span id="fileName"></span><button type="button" id="fileRemove" aria-label="Bỏ tệp">&times;</button></span>
+          </div>
+          <div id="formError" class="alert" role="alert" hidden></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3><span data-icon="target"></span>2. Tùy chỉnh bài kiểm tra</h3></div>
+
+          <div class="field"><span class="label">Số lượng câu hỏi</span>
+            <div class="seg" role="radiogroup">
+              <label><input type="radio" name="count" value="5"><span>5</span></label>
+              <label><input type="radio" name="count" value="10" checked><span>10</span></label>
+              <label><input type="radio" name="count" value="15"><span>15</span></label>
+              <label><input type="radio" name="count" value="20"><span>20</span></label>
+            </div>
+          </div>
+
+          <div class="field"><span class="label">Độ khó</span>
+            <div class="seg">
+              <label><input type="radio" name="difficulty" value="easy"><span>Dễ</span></label>
+              <label><input type="radio" name="difficulty" value="medium"><span>Trung bình</span></label>
+              <label><input type="radio" name="difficulty" value="hard"><span>Khó</span></label>
+              <label><input type="radio" name="difficulty" value="mixed" checked><span>Hỗn hợp</span></label>
+            </div>
+          </div>
+
+          <div class="field"><span class="label">Dạng câu hỏi</span>
+            <div class="seg">
+              <label><input type="radio" name="type" value="single" checked><span>Một đáp án đúng</span></label>
+              <label><input type="radio" name="type" value="multiple"><span>Nhiều đáp án đúng</span></label>
+            </div>
+          </div>
+
+          <div class="field"><label class="label" for="scope">Phạm vi kiến thức</label>
+            <select id="scope">
+              <option value="all">Toàn bộ nội dung</option>
+              <option value="main">Chỉ những ý chính</option>
+              <option value="concepts">Các khái niệm và định nghĩa</option>
+              <option value="causes">Nguyên nhân, đặc điểm và phân loại</option>
+            </select>
+          </div>
+
+          <div class="field"><span class="label">Chế độ làm bài</span>
+            <div class="seg">
+              <label><input type="radio" name="mode" value="test" checked><span>Kiểm tra</span></label>
+              <label><input type="radio" name="mode" value="study"><span>Học tập</span></label>
+            </div>
+            <p class="hint" id="modeHint">Kiểm tra: chỉ xem đáp án và giải thích sau khi nộp bài.</p>
+          </div>
+
+          <div class="field row gap-s wrap-s">
+            <label class="check"><input type="checkbox" id="onlyDoc" checked><span>Chỉ dựa trên tài liệu</span></label>
+            <label class="check"><input type="checkbox" id="useTimer"><span>Đồng hồ đếm giờ</span></label>
+            <select id="timerMin" disabled aria-label="Thời gian làm bài">
+              <option value="5">5 phút</option><option value="10" selected>10 phút</option>
+              <option value="15">15 phút</option><option value="20">20 phút</option>
+              <option value="30">30 phút</option><option value="45">45 phút</option>
+              <option value="60">60 phút</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-lg" id="btnGenerate" type="button"><span data-icon="sparkles"></span>Tạo câu hỏi bằng AI</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÀM BÀI -->
+    <section id="view-quiz" class="view" hidden>
+      <div class="quiz-top">
+        <div>
+          <h2 class="page-title" id="quizTitle">Bài kiểm tra</h2>
+          <div class="row gap-s wrap-s"><span class="chip soft" id="quizModeChip"></span><span class="chip warn" id="quizDemoChip" hidden>Dữ liệu mô phỏng</span></div>
+        </div>
+        <div class="timer" id="timerBox" hidden><span data-icon="clock"></span><span id="timerText">00:00</span></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progressBar"><div id="progressFill"></div></div>
+        <span class="small muted" id="progressText"></span>
+      </div>
+      <div class="quiz-grid">
+        <article class="card q-card" id="qCard"></article>
+        <aside class="card nav-card">
+          <h4>Danh sách câu hỏi</h4>
+          <div class="qnav" id="qNav"></div>
+          <div class="legend small muted"><span><i class="dot d-ans"></i>Đã trả lời</span><span><i class="dot d-flag"></i>Cần xem lại</span></div>
+          <button class="btn btn-primary btn-block" id="btnSubmit" type="button">Nộp bài</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- KẾT QUẢ -->
+    <section id="view-result" class="view" hidden>
+      <h2 class="page-title">Kết quả bài kiểm tra</h2>
+      <div class="card result-top" id="resultTop"></div>
+      <div class="card" id="reviewTopics"></div>
+      <div class="row gap-s wrap-s result-actions">
+        <button class="btn btn-soft" id="btnExportWord" type="button">
+  <span data-icon="file-text"></span> Xuất file Word
+        </button>
+        <button class="btn btn-soft" id="btnExportPDF" type="button">
+  <span data-icon="file-text"></span> Xuất file PDF
+        </button>
+        <button class="btn btn-primary" id="btnRetry" type="button"><span data-icon="refresh"></span>Làm lại bài kiểm tra</button>
+        <button class="btn btn-soft" id="btnNew" type="button"><span data-icon="sparkles"></span>Tạo bộ câu hỏi mới</button>
+        <button class="btn btn-ghost" data-go="home" type="button"><span data-icon="home"></span>Quay về trang chủ</button>
+      </div>
+      <h3 class="sec-title">Chi tiết từng câu</h3>
+      <div id="resultList" class="stack"></div>
+    </section>
+
+    <!-- LỊCH SỬ -->
+    <section id="view-history" class="view" hidden>
+      <h2 class="page-title">Lịch sử trong phiên</h2>
+      <p class="muted">Các bộ câu hỏi bạn đã tạo được lưu trong phiên làm việc hiện tại của trình duyệt (đóng tab sẽ mất).</p>
+      <div id="historyList" class="stack"></div>
+    </section>
+  </main>
+
+  <footer class="foot small muted">AI Quiz &middot; Câu hỏi do AI tạo có thể chưa chính xác, hãy đối chiếu với tài liệu gốc.</footer>
+
+  <!-- Loading -->
+  <div class="overlay" id="loading" hidden aria-live="polite">
+    <div class="loading-box card">
+      <div class="spinner"></div>
+      <h3 id="loadingTitle">Đang phân tích tài liệu...</h3>
+      <p class="muted" id="loadingSub">Việc này có thể mất vài chục giây.</p>
+    </div>
+  </div>
+
+  <!-- Sửa câu hỏi -->
+  <dialog id="editDlg">
+    <form method="dialog" id="editForm" class="edit-form">
+      <h3>Chỉnh sửa câu hỏi</h3>
+      <label class="label" for="eQ">Câu hỏi</label>
+      <textarea id="eQ" rows="3" required></textarea>
+      <span class="label">Các phương án (tích vào đáp án đúng)</span>
+      <div id="eOpts"></div>
+      <label class="label" for="eExp">Giải thích</label>
+      <textarea id="eExp" rows="3"></textarea>
+      <div id="eErr" class="alert" hidden></div>
+      <div class="row gap-s end">
+        <button type="button" class="btn btn-ghost" id="eCancel">Hủy</button>
+        <button type="submit" class="btn btn-primary">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+<dialog id="authDialog">
+  <form id="authForm">
+    <h2 id="authTitle">Đăng nhập</h2>
+
+    <label for="authEmail">Email</label>
+    <input
+      id="authEmail"
+      type="email"
+      required
+      autocomplete="email"
+    >
+
+    <label for="authPassword">Mật khẩu</label>
+    <input
+      id="authPassword"
+      type="password"
+      required
+      minlength="8"
+      autocomplete="current-password"
+    >
+
+    <p id="authMessage" role="status"></p>
+
+    <button id="authSubmit" type="submit">Đăng nhập</button>
+    <button id="authToggle" type="button">
+      Chưa có tài khoản? Đăng ký
+    </button>
+    <button type="button" onclick="document.getElementById('authDialog').close()">
+      Đóng
+    </button>
+  </form>
+</dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

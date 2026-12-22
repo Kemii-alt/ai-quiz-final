@@ -1,0 +1,21 @@
+{
+  "name": "ai-generator-quiz",
+  "version": "1.0.0",
+  "description": "AI Generator Quiz - Công cụ AI tự động tạo câu hỏi trắc nghiệm từ nội dung bài học",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "docx": "^9.19.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "pdf-parse": "1.1.1",
+    "pdfkit": "^0.21.0"
+  }
+}
